@@ -4,17 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="./">
-  <meta name="theme-color" content="#f5f3ed">
+  <meta name="theme-color" content="#0d2a27">
   <meta name="description" content="A furnished serviced apartment at Kwamby Ocean Paradise in Nyali, Mombasa.">
   <title>Apartment details | Kwamby Ocean Paradise</title>
-  <link rel="stylesheet" href="styles.css?v=202612072103">
-  <script src="units.js?v=202612072103" defer></script>
-  <script src="unit-page.js?v=202612072103" defer></script>
+  <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=202612080100">
+  <script src="units.js?v=202612080100" defer></script>
+  <script src="script.js?v=202612080100" defer></script>
+  <script src="unit-page.js?v=202612080100" defer></script>
 </head>
 <body class="unit-body">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="unit-header">
-    <div class="container unit-header-inner">
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-item topbar-address"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>5th Avenue, off Mahesh Doshi Road, Nyali, Mombasa</span>
+      <span class="topbar-links">
+        <a href="tel:+254711457523"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg>+254 711 457 523</a>
+        <a href="https://wa.me/254711457523" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg>WhatsApp</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
       <a class="brand" href="./" aria-label="Kwamby Ocean Paradise home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 42 42" role="presentation">
@@ -24,15 +37,27 @@
         </span>
         <span class="brand-name">Kwamby <span>Ocean Paradise</span></span>
       </a>
-      <a class="unit-back-link" href="./#stays">← All stays</a>
-      <a class="button button-dark unit-header-cta" href="https://wa.me/254711457523" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="./">Home</a></li>
+          <li><a href="stays" aria-current="page">Our stays</a></li>
+          <li><a href="about">About us</a></li>
+          <li><a href="location">Location</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+        <a class="button button-accent button-small nav-cta" href="contact#enquire">Book your stay</a>
+      </nav>
     </div>
   </header>
 
   <main id="main" class="unit-main">
     <div class="container" id="unit-root" aria-busy="true">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
-        <a href="./#stays">All stays</a>
+        <a href="stays">All stays</a>
         <span aria-hidden="true">/</span>
         <span id="crumb-location">Nyali, Mombasa</span>
         <span aria-hidden="true">/</span>
@@ -144,10 +169,48 @@
   </div>
 
   <footer class="site-footer">
-    <div class="container footer-bottom unit-footer-bottom">
-      <span>© <span id="current-year">2026</span> Kwamby Ocean Paradise</span>
-      <a href="tel:+254711457523">+254 711 457 523</a>
-      <a href="./">Back to home ↑</a>
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="./" aria-label="Kwamby Ocean Paradise home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 42 42" role="presentation">
+              <path d="M5 25c5-5 10 5 16 0s11 5 16 0M5 32c5-5 10 5 16 0s11 5 16 0" />
+              <path d="M21 7v11m-7-4 7 4 7-4" />
+            </svg>
+          </span>
+          <span class="brand-name">Kwamby <span>Ocean Paradise</span></span>
+        </a>
+        <p>Furnished serviced apartments in Nyali, Mombasa, and along the Kenyan coast. Book directly with our team.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-list">
+          <li><a href="stays">Our stays</a></li>
+          <li><a href="about">About us</a></li>
+          <li><a href="location">Location</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Locations</p>
+        <ul class="footer-list">
+          <li><a href="stays?area=Nyali">Nyali</a></li>
+          <li><a href="stays?area=Buxton">Buxton</a></li>
+          <li><a href="stays?area=Diani">Diani</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Contact</p>
+        <ul class="footer-list footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg><span>5th Avenue, off Mahesh Doshi Road<br>Nyali, Mombasa, Kenya</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg><a href="tel:+254711457523">+254 711 457 523</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg><a href="https://wa.me/254711457523" target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span class="current-year">2026</span> Kwamby Ocean Paradise. Prices are subject to change.</span>
+      <span class="footer-bottom-links"><a href="contact">Contact</a><a href="listings.php" rel="nofollow">Owner login</a></span>
     </div>
   </footer>
 

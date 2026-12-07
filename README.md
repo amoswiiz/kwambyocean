@@ -2,11 +2,11 @@
 
 Website for furnished serviced apartments at Kwamby Ocean Paradise, Nyali, Mombasa: https://kwambyoceanparadise.com
 
-Static pages (`index.html`, `unit.html`) plus one PHP file, `listings.php`, that stores units and photos on disk. No database and no build step.
+Static pages plus one PHP file, `listings.php`, that stores units and photos on disk. No database and no build step.
 
 ## Managing units
 
-Sign in at `/listings.php` to add, edit, reorder, hide or delete units.
+Sign in at `/listings.php` (also linked as **Owner login** in the footer) to add, edit, reorder, hide or delete units. Sign in with an email account from `admins.json`, or leave the email empty and use the main admin password.
 
 - **Details:** name, type, summary, description, price per night (KES), guests, bedrooms (0 = studio), beds, bathrooms, where guests sleep, amenities, highlights, good-to-know notes, optional Airbnb link and web address.
 - **Photos:** up to 40 per unit. They are resized in the browser and uploaded one at a time, so phones on mobile data work. The first photo is the cover. Give each photo a room (Living room, Bedrooms, …), and guests can browse photos by room.
@@ -18,21 +18,25 @@ Each unit gets a clean URL such as `/kwamby-studio-with-balcony`, served by `uni
 
 | File | Purpose |
 | --- | --- |
-| `index.html`, `script.js` | Home page; stay cards are filled from `listings.php?view=units` |
+| `index.html` | Home: hero, availability search (opens WhatsApp), featured stays, locations |
+| `stays.html` | All stays with location, size and price filters (`/stays?area=Nyali`, `/stays?property=Buxton%20Point`) |
+| `about.html`, `location.html`, `contact.html` | Menu pages; the contact form opens WhatsApp with the enquiry |
+| `script.js` | Shared by every page: menu, stay cards, filters, forms |
 | `unit.html`, `unit-page.js` | Unit page: gallery, details, sleeping, amenities, price card, WhatsApp enquiry |
 | `units.js` | Shared helpers and the units fetch |
 | `listings.php`, `admin.js` | Admin area, units JSON API and photo endpoint |
-| `assets/img/` | Home page photos |
+| `assets/img/`, `assets/fonts/`, `assets/icons.svg` | Site photos, self-hosted fonts (Cormorant Garamond, Manrope; SIL Open Font License) and line icons |
 
 ## Server setup
 
 Live on an Ubuntu VPS with Nginx and PHP-FPM (PHP 8.2+ with GD, EXIF and mbstring).
 
 - **Code:** a git clone in `/var/www/kwamby`. To deploy, run `git pull` there.
-- **Nginx:** `/etc/nginx/sites-available/kwamby` maps `/<slug>` to `unit.html` (the job `.htaccess` does on Apache). It also blocks dotfiles, `*.md` and `*.zip`, and allows request bodies up to 42 MB.
+- **Nginx:** `/etc/nginx/sites-available/kwamby` serves `/<page>` from `<page>.html` and maps any other `/<slug>` to `unit.html` (the job `.htaccess` does on Apache). It also blocks dotfiles, `*.md` and `*.zip`, and allows request bodies up to 42 MB.
 - **PHP-FPM pool:** `kwamby`, running as user `kwamby`. It sets the following environment variables:
   - `KWAMBY_DATA_DIR`: unit storage outside the web root (`/var/lib/kwamby/units`). Include it in backups.
-  - `KWAMBY_ADMIN_HASH`: `password_hash()` of the admin password. It is passed through a systemd drop-in, because PHP-FPM's `env[]` treats values starting with `$` as variable references.
+  - `KWAMBY_ADMIN_HASH`: `password_hash()` of the main admin password. It is passed through a systemd drop-in, because PHP-FPM's `env[]` treats values starting with `$` as variable references.
+- **Admin accounts:** `/var/lib/kwamby/admins.json` maps email to `password_hash()`. It is owned by root, mode 640, group `kwamby`, so the site can read it but not change it.
 - **Storage:** each unit is a folder with `listing.json` and `photos/<id>-l.jpg` (1600px) and `<id>-s.jpg` (640px).
 
 ## Local preview
@@ -42,3 +46,5 @@ With XAMPP, open `http://localhost/kwamby-ocean-paradise/`. To use the admin pag
 ## Caching
 
 Nginx lets browsers cache CSS and JS for 7 days. The HTML links them as `styles.css?v=…` and `script.js?v=…`. After changing any CSS or JS file, update the `?v=` number in `index.html`, `unit.html` and `listings.php`, so visitors get the new files straight away.
+
+The header and footer are repeated in each HTML page. When you change them, change every page.

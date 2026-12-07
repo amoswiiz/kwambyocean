@@ -23,7 +23,7 @@ function notFound() {
       <p class="eyebrow"><span class="eyebrow-line"></span> Nyali, Mombasa</p>
       <h1>Stay not found</h1>
       <p class="unit-factline">This apartment is not listed right now. Browse our other stays or ask our team on WhatsApp.</p>
-      <a class="button button-dark" href="./#stays">Browse all stays</a>
+      <a class="button button-dark" href="stays">Browse all stays</a>
     </section>`;
 }
 
@@ -110,7 +110,7 @@ function renderUnit(unit, allUnits) {
   }
   const intro = `Hello, I am interested in ${unit.title} at ${property} (${location.split(",")[0]}).`;
   $("#unit-whatsapp").href = window.kwambyWhatsApp(`${intro} Please let me know availability and rates.`);
-  document.querySelector(".unit-header-cta").href = $("#unit-whatsapp").href;
+  document.querySelector(".nav-cta")?.setAttribute("href", "#unit-enquiry");
   if (unit.airbnbUrl) {
     $("#unit-airbnb").href = unit.airbnbUrl;
     $("#unit-airbnb").hidden = false;
@@ -302,5 +302,4 @@ window.kwambyPublishedUnits.then((units) => {
   } else {
     notFound();
   }
-  $("#current-year").textContent = String(new Date().getFullYear());
 });

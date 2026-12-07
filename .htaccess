@@ -2,6 +2,9 @@ Options -Indexes
 
 RewriteEngine On
 RewriteRule ^([a-z0-9][a-z0-9-]*)/$ $1 [R=301,L]
+# /stays, /about, /location, /contact: the matching .html page
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^([a-z0-9][a-z0-9-]*)$ $1.html [L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^([a-z0-9][a-z0-9-]*)$ unit.html?unit=$1 [L,QSA]
