@@ -1,0 +1,206 @@
+/* Buxton Point Apartments: loaded after the shared styles.css. Own palette, split hero, photo gallery. */
+
+:root {
+  --ink: #15304d;
+  --ink-soft: #3c5571;
+  --muted: #66778a;
+  --deep: #0d1f33;
+  --sand: #f5f2ec;
+  --sand-deep: #e9e3d7;
+  --coral: #9c6a24;
+  --coral-bright: #c08a3e;
+  --coral-soft: #f3e8d4;
+  --accent-light: #e4c48f;
+  --shadow: 0 18px 50px -24px rgb(13 31 51 / .4);
+  --shadow-soft: 0 6px 24px -12px rgb(13 31 51 / .28);
+}
+
+.button-dark:hover {
+  background: #1f416a;
+}
+
+.button-accent:hover {
+  background: #84591c;
+}
+
+/* Monogram in place of the wave mark */
+.brand-monogram {
+  color: #fff;
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.site-footer .brand-monogram {
+  color: var(--ink);
+}
+
+/* Split hero: text on navy, tall pool photo beside it */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  min-height: min(84vh, 780px);
+  background: var(--deep);
+  color: #fff;
+}
+
+.hero-split .hero-content {
+  align-self: center;
+  width: min(640px, 100%);
+  margin-left: max(32px, calc((100vw - 1240px) / 2));
+  padding: 90px 48px 150px 0;
+}
+
+.hero-split .eyebrow {
+  color: var(--accent-light);
+}
+
+.hero-split h1 em {
+  color: var(--accent-light);
+}
+
+.hero-split .hero-intro {
+  color: #dbe4ee;
+}
+
+.hero-split .hero-trust {
+  color: #dbe4ee;
+}
+
+.hero-split .hero-trust .icon {
+  color: var(--accent-light);
+}
+
+.hero-photo {
+  position: relative;
+  min-height: 420px;
+}
+
+.hero-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+}
+
+.hero-photo-label {
+  position: absolute;
+  right: 24px;
+  bottom: 120px;
+  padding: 8px 14px;
+  border-radius: 99px;
+  background: rgb(13 31 51 / .7);
+  backdrop-filter: blur(6px);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Estate photo gallery */
+.photo-mosaic {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-rows: 260px 260px;
+  gap: 16px;
+}
+
+.photo-mosaic figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--sand-deep);
+}
+
+.photo-mosaic figure:first-child {
+  grid-row: span 2;
+}
+
+.photo-mosaic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.photo-mosaic figure:hover img {
+  transform: scale(1.04);
+}
+
+.photo-mosaic figcaption {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: 99px;
+  background: rgb(255 255 255 / .94);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.disclaimer {
+  max-width: 760px;
+  margin: 0;
+  color: #8fa1b4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 980px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-split .hero-content {
+    width: auto;
+    margin: 0;
+    padding: 64px 32px 48px;
+  }
+
+  .hero-photo {
+    min-height: 380px;
+  }
+
+  .hero-photo-label {
+    bottom: 104px;
+  }
+
+  .photo-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 300px 200px 200px;
+  }
+
+  .photo-mosaic figure:first-child {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero-split .hero-content {
+    padding: 52px 20px 40px;
+  }
+
+  .photo-mosaic {
+    grid-template-rows: 240px 160px 160px;
+    gap: 10px;
+  }
+}
+
+/* Availability search without a location field */
+.search-panel-short {
+  grid-template-columns: 1fr 1fr .8fr auto;
+}
+
+@media (max-width: 1100px) {
+  .search-panel-short .field:first-child {
+    grid-column: auto;
+  }
+
+  .search-panel-short .field:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}

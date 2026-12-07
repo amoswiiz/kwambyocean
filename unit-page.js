@@ -18,12 +18,14 @@ function setMeta(name, content, attribute = "name") {
 }
 
 function notFound() {
+  // The breadcrumb's first link is this site's listing page ("stays" or "apartments").
+  const listing = document.querySelector(".breadcrumbs a")?.getAttribute("href") || "./";
   $("#unit-root").innerHTML = `
     <section class="unit-heading unit-missing">
-      <p class="eyebrow"><span class="eyebrow-line"></span> Nyali, Mombasa</p>
+      <p class="eyebrow"><span class="eyebrow-line"></span> Mombasa, Kenya</p>
       <h1>Stay not found</h1>
-      <p class="unit-factline">This apartment is not listed right now. Browse our other stays or ask our team on WhatsApp.</p>
-      <a class="button button-dark" href="stays">Browse all stays</a>
+      <p class="unit-factline">This apartment is not listed right now. Browse our other apartments or ask us on WhatsApp.</p>
+      <a class="button button-dark" href="${listing}">Browse all apartments</a>
     </section>`;
 }
 
@@ -32,7 +34,7 @@ function renderUnit(unit, allUnits) {
   const location = unit.location || "Nyali, Mombasa";
   const property = unit.property || "Kwamby Ocean Paradise";
 
-  document.title = `${unit.title} | Kwamby Ocean Paradise`;
+  document.title = `${unit.title} | ${document.documentElement.dataset.site || "Kwamby Ocean Paradise"}`;
   setMeta("description", unit.summary);
   setMeta("og:title", unit.title, "property");
   setMeta("og:description", unit.summary, "property");

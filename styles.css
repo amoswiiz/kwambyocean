@@ -40,6 +40,7 @@
   --coral: #b5603b;
   --coral-bright: #d27a52;
   --coral-soft: #f6e6db;
+  --accent-light: #f3c3a8;
   --deep: #0d2a27;
   --radius: 14px;
   --radius-small: 8px;
@@ -193,7 +194,7 @@ h3 {
 }
 
 .eyebrow-light {
-  color: #f0b99c;
+  color: var(--accent-light);
 }
 
 .lead {
@@ -332,7 +333,7 @@ h3 {
 .topbar .icon {
   width: 16px;
   height: 16px;
-  color: #f0b99c;
+  color: var(--accent-light);
 }
 
 .topbar-links {
@@ -347,7 +348,7 @@ h3 {
 }
 
 .topbar-links a:hover {
-  color: #f0b99c;
+  color: var(--accent-light);
 }
 
 .site-header {
@@ -526,7 +527,7 @@ h3 {
 }
 
 .footer-list a:hover {
-  color: #f0b99c;
+  color: var(--accent-light);
 }
 
 .footer-contact li {
@@ -538,7 +539,7 @@ h3 {
   width: 19px;
   height: 19px;
   margin-top: 3px;
-  color: #f0b99c;
+  color: var(--accent-light);
 }
 
 .footer-bottom {
@@ -637,7 +638,7 @@ h3 {
 }
 
 .page-hero h1 em {
-  color: #f3c3a8;
+  color: var(--accent-light);
 }
 
 .page-hero p:not(.eyebrow) {
@@ -868,7 +869,7 @@ h3 {
 }
 
 .cta-inner h2 em {
-  color: #f3c3a8;
+  color: var(--accent-light);
 }
 
 .cta-inner p {
@@ -888,7 +889,7 @@ h3 {
 }
 
 .cta-phone .icon {
-  color: #f0b99c;
+  color: var(--accent-light);
 }
 
 /* ---------- 4. Home ---------- */
@@ -937,7 +938,7 @@ h3 {
 }
 
 .hero .eyebrow {
-  color: #f3c3a8;
+  color: var(--accent-light);
 }
 
 .hero h1 {
@@ -946,7 +947,7 @@ h3 {
 }
 
 .hero h1 em {
-  color: #f6cdb4;
+  color: var(--accent-light);
 }
 
 .hero-intro {
@@ -978,7 +979,7 @@ h3 {
 .hero-trust .icon {
   width: 19px;
   height: 19px;
-  color: #f3c3a8;
+  color: var(--accent-light);
 }
 
 /* Availability search, overlapping the bottom of the hero */
@@ -1195,7 +1196,7 @@ h3 {
 }
 
 .place-section h2 em {
-  color: #f3c3a8;
+  color: var(--accent-light);
 }
 
 .place-section .split-copy > p {
@@ -1224,7 +1225,7 @@ h3 {
 }
 
 .place-grid .icon {
-  color: #f3c3a8;
+  color: var(--accent-light);
 }
 
 .place-grid small {

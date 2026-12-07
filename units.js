@@ -1,8 +1,13 @@
 window.kwambyContact = "254711457523";
 
-// Units published from listings.php (the admin page).
+// Units published from listings.php (the admin page). A site for one property
+// (<html data-property="Buxton Point">) only sees that property's units.
 window.kwambyPublishedUnits = fetch("listings.php?view=units")
   .then((response) => response.ok ? response.json() : [])
+  .then((units) => {
+    const only = document.documentElement.dataset.property;
+    return only ? units.filter((unit) => unit.property === only) : units;
+  })
   .catch(() => []);
 
 window.kwambyFormatPrice = (price) =>

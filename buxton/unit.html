@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en" data-property="Buxton Point" data-site="Buxton Point Apartments">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="./">
+  <meta name="theme-color" content="#0d1f33">
+  <meta name="description" content="A furnished holiday apartment at Buxton Point, Mombasa.">
+  <title>Apartment details | Buxton Point Apartments</title>
+  <link rel="preload" href="assets/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=202612080200">
+  <link rel="stylesheet" href="buxton.css?v=202612080200">
+  <script src="units.js?v=202612080200" defer></script>
+  <script src="script.js?v=202612080200" defer></script>
+  <script src="unit-page.js?v=202612080200" defer></script>
+</head>
+<body class="unit-body">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-item topbar-address"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg>Buxton Point, off Abdel Nasser Road, Mombasa</span>
+      <span class="topbar-links">
+        <a href="tel:+254711457523"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg>+254 711 457 523</a>
+        <a href="https://wa.me/254711457523" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg>WhatsApp</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Buxton Point Apartments home">
+        <span class="brand-mark" aria-hidden="true"><span class="brand-monogram">BP</span></span>
+        <span class="brand-name">Buxton Point <span>Apartments · Mombasa</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="menu-toggle-label">Menu</span>
+        <span class="menu-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="./">Home</a></li>
+          <li><a href="apartments" aria-current="page">Apartments</a></li>
+          <li><a href="estate">The estate</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+        <a class="button button-accent button-small nav-cta" href="contact#enquire">Book your stay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="unit-main">
+    <div class="container" id="unit-root" aria-busy="true">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="apartments">All apartments</a>
+        <span aria-hidden="true">/</span>
+        <span id="crumb-location">Buxton, Mombasa</span>
+        <span aria-hidden="true">/</span>
+        <span id="crumb-title" aria-current="page"></span>
+      </nav>
+
+      <section class="unit-heading" aria-labelledby="unit-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span><span id="unit-type">Serviced apartment</span></p>
+        <h1 id="unit-title">Loading…</h1>
+        <p class="unit-factline" id="unit-factline"></p>
+        <div class="unit-tags" id="unit-tags"></div>
+      </section>
+
+      <section class="unit-gallery" id="unit-gallery" aria-label="Photos">
+        <button class="gallery-main" type="button" data-photo-index="0">
+          <img id="gallery-main-image" src="data:," alt="">
+        </button>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+        <button class="gallery-all button button-light" id="gallery-all" type="button">View all photos <span aria-hidden="true">▦</span></button>
+      </section>
+
+      <div class="unit-content-grid">
+        <div class="unit-content">
+          <nav class="unit-tabs" aria-label="On this page">
+            <a href="#about">About</a>
+            <a href="#details">Details</a>
+            <a href="#bedrooms" data-optional="sleeping">Bedrooms</a>
+            <a href="#amenities" data-optional="amenities">Amenities</a>
+            <a href="#good-to-know" data-optional="goodToKnow">Good to know</a>
+            <a href="#location">Location</a>
+          </nav>
+
+          <section id="about" class="unit-about">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Make yourself at home</p>
+            <h2>About the stay</h2>
+            <div class="unit-description" id="unit-description"></div>
+          </section>
+
+          <section id="details">
+            <h2>Details</h2>
+            <dl class="unit-facts" id="unit-facts"></dl>
+          </section>
+
+          <section id="bedrooms" data-optional="sleeping">
+            <h2>Where you'll sleep</h2>
+            <ul class="sleep-list" id="unit-sleeping"></ul>
+          </section>
+
+          <section id="amenities" data-optional="amenities">
+            <h2>What this stay offers</h2>
+            <ul class="amenity-grid" id="unit-amenities"></ul>
+          </section>
+
+          <section id="good-to-know" data-optional="goodToKnow">
+            <h2>Good to know</h2>
+            <ul class="good-list" id="unit-good"></ul>
+          </section>
+
+          <section id="location" class="unit-location">
+            <h2>Location</h2>
+            <p><strong id="location-property">Buxton Point</strong> · <span id="location-text">Buxton, Mombasa</span>, Kenya</p>
+            <div class="unit-map">
+              <iframe id="unit-map" title="Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="about:blank"></iframe>
+            </div>
+            <a class="text-link" id="unit-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Buxton+Point+Apartments+Mombasa" target="_blank" rel="noopener noreferrer">Open in Google Maps <span aria-hidden="true">↗</span></a>
+          </section>
+        </div>
+
+        <aside class="unit-price-card" id="unit-enquiry" aria-label="Price and enquiry">
+          <p class="price-from">From</p>
+          <p class="price-amount"><span id="price-amount">Price on request</span> <span class="price-unit" id="price-unit">per night</span></p>
+          <p class="price-note" id="price-note"></p>
+          <form id="enquiry-form">
+            <div class="enquiry-dates">
+              <label>Check-in <input id="arrival" name="arrival" type="date" required></label>
+              <label>Check-out <input id="departure" name="departure" type="date" required></label>
+            </div>
+            <label>Guests
+              <select id="guest-count" name="guests" required></select>
+            </label>
+            <label>Your name <span>(optional)</span>
+              <input id="guest-name" name="name" type="text" autocomplete="name" placeholder="Name">
+            </label>
+            <button class="button button-dark enquiry-submit" type="submit">Enquire on WhatsApp <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="price-card-actions">
+            <a class="button button-outline" id="unit-whatsapp" href="https://wa.me/254711457523" target="_blank" rel="noopener noreferrer">WhatsApp us <span aria-hidden="true">↗</span></a>
+            <button class="button button-outline" id="unit-share" type="button">Share <span aria-hidden="true">↗</span></button>
+          </div>
+          <a class="text-link unit-airbnb-link" id="unit-airbnb" href="#" target="_blank" rel="noopener noreferrer" hidden>View on Airbnb <span aria-hidden="true">↗</span></a>
+          <a class="price-call" href="tel:+254711457523">Or call us: <strong>+254 711 457 523</strong></a>
+          <p class="enquiry-footnote">An enquiry is not a booking. Our team confirms your dates and final price.</p>
+        </aside>
+      </div>
+
+      <section class="unit-more" id="unit-more" hidden>
+        <div class="unit-more-heading">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Keep exploring</p>
+          <h2>More apartments at <em>Buxton Point.</em></h2>
+        </div>
+        <div class="unit-more-grid" id="unit-more-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="unit-mobile-bar" id="unit-mobile-bar" hidden>
+    <div><strong id="mobile-price"></strong> <span>per night</span></div>
+    <a class="button button-dark button-small" href="#unit-enquiry">Check dates</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="./" aria-label="Buxton Point Apartments home">
+          <span class="brand-mark" aria-hidden="true"><span class="brand-monogram">BP</span></span>
+          <span class="brand-name">Buxton Point <span>Apartments · Mombasa</span></span>
+        </a>
+        <p>Furnished holiday apartments in the Buxton Point estate, Mombasa. Book directly with our team.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Explore</p>
+        <ul class="footer-list">
+          <li><a href="apartments">Apartments</a></li>
+          <li><a href="estate">The estate</a></li>
+          <li><a href="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Apartments</p>
+        <ul class="footer-list">
+          <li><a href="apartments?beds=2">Two-bedroom</a></li>
+          <li><a href="apartments?beds=3">Three-bedroom</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Contact</p>
+        <ul class="footer-list footer-contact">
+          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg><span>Buxton Point, off Abdel Nasser Road<br>Buxton, Mombasa, Kenya</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#phone"/></svg><a href="tel:+254711457523">+254 711 457 523</a></li>
+          <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chat"/></svg><a href="https://wa.me/254711457523" target="_blank" rel="noopener noreferrer">WhatsApp us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span class="current-year">2026</span> Buxton Point Apartments. Prices are subject to change.</span>
+      <p class="disclaimer">Privately hosted holiday apartments within the Buxton Point estate. This is not the official website of the estate or its management.</p>
+    </div>
+  </footer>
+
+  <dialog class="photo-browser" id="photo-browser" aria-labelledby="browser-title">
+    <div class="browser-header">
+      <div>
+        <h2 id="browser-title">Photos</h2>
+        <p id="browser-count"></p>
+      </div>
+      <button class="button button-small button-outline" type="button" id="browser-close">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <nav class="browser-chips" id="browser-chips" aria-label="Rooms"></nav>
+    <div class="browser-groups" id="browser-groups"></div>
+  </dialog>
+
+  <dialog class="photo-viewer" id="photo-viewer" aria-label="Photo viewer">
+    <button class="viewer-close" type="button" id="viewer-close" aria-label="Close photo viewer">×</button>
+    <button class="viewer-arrow viewer-previous" type="button" id="viewer-previous" aria-label="Previous photo">←</button>
+    <figure>
+      <img id="viewer-image" src="data:," alt="">
+      <figcaption id="viewer-caption"></figcaption>
+    </figure>
+    <button class="viewer-arrow viewer-next" type="button" id="viewer-next" aria-label="Next photo">→</button>
+    <span class="viewer-position" id="viewer-position"></span>
+  </dialog>
+</body>
+</html>

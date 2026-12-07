@@ -48,3 +48,12 @@ With XAMPP, open `http://localhost/kwamby-ocean-paradise/`. To use the admin pag
 Nginx lets browsers cache CSS and JS for 7 days. The HTML links them as `styles.css?v=…` and `script.js?v=…`. After changing any CSS or JS file, update the `?v=` number in `index.html`, `unit.html` and `listings.php`, so visitors get the new files straight away.
 
 The header and footer are repeated in each HTML page. When you change them, change every page.
+
+## Buxton Point Apartments (buxtonpointapartments.com)
+
+A second site in [`buxton/`](buxton/) that shows only the Buxton Point units. It is managed from the same admin page at kwambyoceanparadise.com/listings.php: a unit appears there when its property is exactly "Buxton Point".
+
+- `<html data-property="Buxton Point">` makes `units.js` keep only that property's units. `data-site` sets the page titles.
+- The pages are `index.html`, `apartments.html`, `estate.html`, `contact.html` and `unit.html` (for `/<slug>`). `buxton.css` sets the navy and brass palette and the split hero.
+- Shared files come from the repository root: `styles.css`, `script.js`, `units.js`, `unit-page.js`, `assets/icons.svg` and `assets/fonts/`. Nginx (`/etc/nginx/sites-available/buxton`) serves them from `/var/www/kwamby`. It forwards only `listings.php?view=units|photo` to the Kwamby PHP pool, so the admin page is not reachable on this domain.
+- Bump the `?v=` numbers in `buxton/*.html` too when shared CSS or JS changes.

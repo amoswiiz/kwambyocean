@@ -151,13 +151,17 @@ if (stats.length) {
 const searchForm = document.querySelector("#search-form");
 if (searchForm) {
   linkDates(searchForm.elements.arrival, searchForm.elements.departure);
-  units.then((list) => {
-    [...new Set(list.map(areaOf))].forEach((area) => searchForm.elements.area.add(new Option(area, area)));
-  });
+  const areaSelect = searchForm.elements.area;
+  if (areaSelect) {
+    units.then((list) => {
+      [...new Set(list.map(areaOf))].forEach((area) => areaSelect.add(new Option(area, area)));
+    });
+  }
   searchForm.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(searchForm);
-    const where = data.get("area") ? ` in ${data.get("area")}` : "";
+    // A single-property site names the place with data-where="at Buxton Point".
+    const where = data.get("area") ? ` in ${data.get("area")}` : (searchForm.dataset.where ? ` ${searchForm.dataset.where}` : "");
     window.open(window.kwambyWhatsApp(
       `Hello, I'd like to check availability${where} from ${formatDate(data.get("arrival"))} to ${formatDate(data.get("departure"))} for ${data.get("guests")} guests.`
     ), "_blank", "noopener");
@@ -174,6 +178,7 @@ if (stayGrid) {
   const sortOrder = document.querySelector("#sort-order");
   const count = document.querySelector("#stays-count");
   const state = { area: params.get("area") || "", property: params.get("property") || "" };
+  if ([...sizeFilter.options].some((option) => option.value === params.get("beds"))) sizeFilter.value = params.get("beds");
 
   units.then((list) => {
     if (!list.length) {
@@ -187,6 +192,7 @@ if (stayGrid) {
       button.dataset.area = area;
       areaFilters.append(button);
     });
+    areaFilters.closest(".filter-group").hidden = areaFilters.children.length < 3;
 
     const render = () => {
       areaFilters.querySelectorAll(".filter-button").forEach((button) => {
@@ -206,7 +212,7 @@ if (stayGrid) {
       if (shown.length) {
         stayGrid.replaceChildren(...shown.map((unit) => cards.get(unit)));
       } else {
-        stayGrid.innerHTML = `<p class="stay-grid-message">No stays match those filters. <a href="stays">Show all stays</a></p>`;
+        stayGrid.innerHTML = `<p class="stay-grid-message">No stays match those filters. <a href="${location.pathname.split("/").pop() || "./"}">Show all stays</a></p>`;
       }
       const where = state.property || state.area;
       count.textContent = `${window.kwambyPlural(shown.length, "stay")}${where ? ` at ${where}` : ""}`;
