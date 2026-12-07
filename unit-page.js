@@ -1,162 +1,300 @@
-window.kwambyPublishedUnits.then((publishedUnits) => {
-  const unitId = new URLSearchParams(window.location.search).get("unit");
-  const unit = [...publishedUnits, ...window.kwambyUnits].find((item) => item.slug === unitId);
+const $ = (selector) => document.querySelector(selector);
 
-  if (unit) {
-    document.querySelector('.unit-preview-notice').hidden = publishedUnits.includes(unit);
-    document.title = `${unit.title} | Kwamby Ocean Paradise`;
-    document.querySelector("#unit-title").textContent = unit.title;
-    document.querySelector("#unit-type").textContent = unit.type;
-    document.querySelector("#unit-summary").textContent = unit.summary;
-    document.querySelector("#unit-description").textContent = unit.description;
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
 
-    const tags = document.querySelector("#unit-tags");
-    ["Furnished", "Serviced apartment", "Nyali, Mombasa"].forEach((tag) => {
-      const item = document.createElement("span");
-      item.textContent = tag;
-      tags.append(item);
-    });
+function setMeta(name, content, attribute = "name") {
+  let tag = document.querySelector(`meta[${attribute}="${name}"]`);
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute(attribute, name);
+    document.head.append(tag);
+  }
+  tag.content = content;
+}
 
-    const facts = [
-      ["Bedrooms", unit.bedrooms],
-      ["Beds", unit.beds],
-      ["Bathrooms", unit.bathrooms],
-      ["Guests", unit.guests],
-      ["Minimum stay", unit.minimumStay],
-      ["Nightly rate", unit.price]
-    ];
-    const factsList = document.querySelector("#unit-facts");
-    facts.forEach(([label, value]) => {
-      const row = document.createElement("div");
-      row.className = "unit-fact";
-      const term = document.createElement("dt");
-      term.textContent = label;
-      const detail = document.createElement("dd");
-      detail.textContent = value || "Confirm with host";
-      row.append(term, detail);
-      factsList.append(row);
-    });
+function notFound() {
+  $("#unit-root").innerHTML = `
+    <section class="unit-heading unit-missing">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Nyali, Mombasa</p>
+      <h1>Stay not found</h1>
+      <p class="unit-factline">This apartment is not listed right now. Browse our other stays or ask our team on WhatsApp.</p>
+      <a class="button button-dark" href="./#stays">Browse all stays</a>
+    </section>`;
+}
 
-    const amenities = document.querySelector("#unit-amenities");
-    unit.amenities.forEach((amenity) => {
-      const item = document.createElement("span");
-      item.className = "amenity-chip";
-      item.textContent = amenity;
-      amenities.append(item);
-    });
+function renderUnit(unit, allUnits) {
+  const price = window.kwambyFormatPrice(unit.price);
+  const location = unit.location || "Nyali, Mombasa";
 
-    const mainPhoto = document.querySelector("#gallery-main-image");
-    const thumbs = document.querySelector("#gallery-thumbs");
-    const galleryCount = document.querySelector("#gallery-count");
-    const dialog = document.querySelector("#photo-viewer");
-    const viewerImage = document.querySelector("#viewer-image");
-    const viewerCaption = document.querySelector("#viewer-caption");
-    const viewerPosition = document.querySelector("#viewer-position");
-    let activePhoto = 0;
+  document.title = `${unit.title} | Kwamby Ocean Paradise`;
+  setMeta("description", unit.summary);
+  setMeta("og:title", unit.title, "property");
+  setMeta("og:description", unit.summary, "property");
+  setMeta("og:image", new URL(unit.photos[0].src, document.baseURI).href, "property");
 
-    function showPhoto(index) {
-      activePhoto = (index + unit.photos.length) % unit.photos.length;
-      const photo = unit.photos[activePhoto];
-      viewerImage.src = photo.src;
-      viewerImage.alt = photo.alt;
-      viewerCaption.textContent = photo.category;
-      viewerPosition.textContent = `${activePhoto + 1} / ${unit.photos.length}`;
+  $("#crumb-location").textContent = location;
+  $("#crumb-title").textContent = unit.title;
+  $("#unit-type").textContent = `${unit.type} · ${location}`;
+  $("#unit-title").textContent = unit.title;
+  $("#unit-factline").textContent = ["Kwamby Ocean Paradise", ...window.kwambyFacts(unit)].join(" · ");
+  $("#location-text").textContent = location;
+
+  const tags = $("#unit-tags");
+  (unit.highlights || []).forEach((tag) => tags.append(element("span", "", tag)));
+
+  // About
+  const description = $("#unit-description");
+  unit.description.split(/\n\s*\n/).forEach((paragraph) => description.append(element("p", "", paragraph.trim())));
+
+  // Details
+  const facts = [
+    ["Price", price ? `From ${price} / night` : "Price on request"],
+    ["Property type", unit.type],
+    ["Bedrooms", unit.bedrooms === 0 ? "Studio" : window.kwambyPlural(unit.bedrooms, "bedroom")],
+    ["Beds", window.kwambyPlural(unit.beds, "bed")],
+    ["Bathrooms", window.kwambyPlural(unit.bathrooms, "bathroom")],
+    ["Guests", Number.isFinite(unit.guests) ? `Up to ${window.kwambyPlural(unit.guests, "guest")}` : ""],
+    ["Minimum stay", unit.minimumStay]
+  ];
+  facts.filter(([, value]) => value).forEach(([label, value]) => {
+    const row = element("div", "unit-fact");
+    row.append(element("dt", "", label), element("dd", "", value));
+    $("#unit-facts").append(row);
+  });
+
+  // Optional sections disappear when empty.
+  const lists = { sleeping: "#unit-sleeping", amenities: "#unit-amenities", goodToKnow: "#unit-good" };
+  Object.entries(lists).forEach(([key, selector]) => {
+    const items = unit[key] || [];
+    if (!items.length) {
+      document.querySelectorAll(`[data-optional="${key}"]`).forEach((node) => node.remove());
+      return;
     }
+    items.forEach((text) => {
+      if (key === "sleeping") {
+        const [room, ...rest] = text.split(":");
+        const item = element("li", "sleep-card");
+        item.append(element("span", "sleep-icon", "▭"), element("strong", "", room.trim()));
+        if (rest.length) item.append(element("span", "", rest.join(":").trim()));
+        $(selector).append(item);
+      } else {
+        $(selector).append(element("li", "", text));
+      }
+    });
+  });
 
-    mainPhoto.src = unit.photos[0].src;
-    mainPhoto.alt = unit.photos[0].alt;
-    galleryCount.textContent = `${unit.photos.length} photos`;
+  // Price card
+  $("#price-amount").textContent = price || "Price on request";
+  $("#price-unit").hidden = !price;
+  document.querySelector(".price-from").hidden = !price;
+  $("#price-note").textContent = unit.priceNote || "";
+  if (price) {
+    $("#mobile-price").textContent = price;
+    $("#unit-mobile-bar").hidden = false;
+  }
+  const guestSelect = $("#guest-count");
+  guestSelect.append(new Option("Select guests", ""));
+  for (let count = 1; count <= (unit.guests || 8); count += 1) {
+    guestSelect.append(new Option(window.kwambyPlural(count, "guest"), String(count)));
+  }
+  const intro = `Hello, I am interested in ${unit.title} at Kwamby Ocean Paradise (${location.split(",")[0]}).`;
+  $("#unit-whatsapp").href = window.kwambyWhatsApp(`${intro} Please let me know availability and rates.`);
+  document.querySelector(".unit-header-cta").href = $("#unit-whatsapp").href;
+  if (unit.airbnbUrl) {
+    $("#unit-airbnb").href = unit.airbnbUrl;
+    $("#unit-airbnb").hidden = false;
+  }
 
-    unit.photos.slice(1, 5).forEach((photo, index) => {
-      const button = document.createElement("button");
-      button.className = "gallery-thumb";
+  const arrival = $("#arrival");
+  const departure = $("#departure");
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  arrival.min = today.toISOString().slice(0, 10);
+  departure.min = arrival.min;
+  arrival.addEventListener("change", () => {
+    departure.min = arrival.value || arrival.min;
+    if (departure.value && departure.value <= arrival.value) departure.value = "";
+  });
+  $("#enquiry-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (departure.value <= arrival.value) {
+      departure.setCustomValidity("Check-out must be after check-in.");
+      departure.reportValidity();
+      departure.addEventListener("input", () => departure.setCustomValidity(""), { once: true });
+      return;
+    }
+    const data = new FormData(event.currentTarget);
+    const message = [
+      intro,
+      `Check-in: ${data.get("arrival")}`,
+      `Check-out: ${data.get("departure")}`,
+      `Guests: ${data.get("guests")}`,
+      data.get("name") ? `Name: ${data.get("name")}` : "",
+      `Link: ${window.location.href}`
+    ].filter(Boolean).join("\n");
+    window.open(window.kwambyWhatsApp(message), "_blank", "noopener,noreferrer");
+  });
+
+  $("#unit-share").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    const data = { title: unit.title, text: unit.summary, url: window.location.href };
+    try {
+      if (navigator.share) {
+        await navigator.share(data);
+      } else {
+        await navigator.clipboard.writeText(data.url);
+        button.firstChild.textContent = "Link copied ";
+        setTimeout(() => { button.firstChild.textContent = "Share "; }, 2000);
+      }
+    } catch {
+      // Share sheet dismissed.
+    }
+  });
+
+  renderGallery(unit);
+  renderMore(unit, allUnits);
+  $("#unit-root").removeAttribute("aria-busy");
+}
+
+function renderGallery(unit) {
+  const photos = unit.photos;
+  const viewer = $("#photo-viewer");
+  const browser = $("#photo-browser");
+  let active = 0;
+
+  $("#gallery-main-image").src = photos[0].src;
+  $("#gallery-main-image").alt = photos[0].alt;
+  $("#gallery-all").firstChild.textContent = `View all ${photos.length} photos `;
+  const thumbs = $("#gallery-thumbs");
+  photos.slice(1, 5).forEach((photo, index) => {
+    const button = element("button", "gallery-thumb");
+    button.type = "button";
+    button.dataset.photoIndex = String(index + 1);
+    button.setAttribute("aria-label", `Open photo ${index + 2}: ${photo.category}`);
+    const image = element("img");
+    image.src = photo.thumb;
+    image.alt = photo.alt;
+    button.append(image);
+    thumbs.append(button);
+  });
+  $("#unit-gallery").classList.toggle("is-single", photos.length < 3);
+
+  function show(index) {
+    active = (index + photos.length) % photos.length;
+    const photo = photos[active];
+    $("#viewer-image").src = photo.src;
+    $("#viewer-image").alt = photo.alt;
+    $("#viewer-caption").textContent = photo.category;
+    $("#viewer-position").textContent = `${active + 1} / ${photos.length}`;
+    new Image().src = photos[(active + 1) % photos.length].src;
+  }
+  function open(index) {
+    show(index);
+    if (!viewer.open) viewer.showModal();
+  }
+
+  // Browse-all dialog, grouped by room in the order rooms first appear.
+  const groups = new Map();
+  photos.forEach((photo, index) => {
+    if (!groups.has(photo.category)) groups.set(photo.category, []);
+    groups.get(photo.category).push([photo, index]);
+  });
+  $("#browser-title").textContent = unit.title;
+  $("#browser-count").textContent = window.kwambyPlural(photos.length, "photo");
+  groups.forEach((items, category) => {
+    const id = `room-${category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+    const chip = element("a", "browser-chip");
+    chip.href = `#${id}`;
+    chip.append(element("span", "", category), element("small", "", String(items.length)));
+    chip.addEventListener("click", (event) => {
+      event.preventDefault();
+      document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("#browser-chips").append(chip);
+
+    const section = element("section", "browser-group");
+    section.id = id;
+    section.append(element("h3", "", category));
+    const grid = element("div", "browser-grid");
+    items.forEach(([photo, index]) => {
+      const button = element("button", "browser-photo");
       button.type = "button";
-      button.dataset.photoIndex = String(index + 1);
-      button.setAttribute("aria-label", `Open photo ${index + 2}: ${photo.category}`);
-      const image = document.createElement("img");
-      image.src = photo.src;
+      button.setAttribute("aria-label", `Open photo ${index + 1}: ${category}`);
+      const image = element("img");
+      image.src = photo.thumb;
       image.alt = photo.alt;
       image.loading = "lazy";
       button.append(image);
-      thumbs.append(button);
+      button.addEventListener("click", () => open(index));
+      grid.append(button);
     });
+    section.append(grid);
+    $("#browser-groups").append(section);
+  });
 
-    document.querySelectorAll("[data-photo-index]").forEach((button) => {
-      button.addEventListener("click", () => {
-        showPhoto(Number(button.dataset.photoIndex));
-        dialog.showModal();
-      });
-    });
+  document.querySelectorAll("[data-photo-index]").forEach((button) => {
+    button.addEventListener("click", () => open(Number(button.dataset.photoIndex)));
+  });
+  $("#gallery-all").addEventListener("click", () => {
+    browser.showModal();
+    browser.scrollTop = 0;
+  });
+  $("#browser-close").addEventListener("click", () => browser.close());
+  $("#viewer-close").addEventListener("click", () => viewer.close());
+  $("#viewer-previous").addEventListener("click", () => show(active - 1));
+  $("#viewer-next").addEventListener("click", () => show(active + 1));
+  viewer.addEventListener("click", (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+  viewer.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") show(active - 1);
+    if (event.key === "ArrowRight") show(active + 1);
+  });
+  let touchX = null;
+  viewer.addEventListener("touchstart", (event) => { touchX = event.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", (event) => {
+    if (touchX === null) return;
+    const delta = event.changedTouches[0].clientX - touchX;
+    if (Math.abs(delta) > 45) show(active + (delta < 0 ? 1 : -1));
+    touchX = null;
+  });
+}
 
-    document.querySelector("#gallery-all").addEventListener("click", () => {
-      showPhoto(0);
-      dialog.showModal();
-    });
+function renderMore(unit, allUnits) {
+  const others = allUnits.filter((item) => item.slug !== unit.slug).slice(0, 3);
+  if (!others.length) return;
+  others.forEach((other) => {
+    const card = element("a", "more-card");
+    card.href = other.slug;
+    const image = element("img");
+    image.src = other.photos[0].thumb;
+    image.alt = other.photos[0].alt;
+    image.loading = "lazy";
+    const price = window.kwambyFormatPrice(other.price);
+    card.append(
+      image,
+      element("span", "more-meta", window.kwambyFacts(other).slice(0, 2).join(" · ")),
+      element("strong", "", other.title),
+      element("span", "more-price", price ? `From ${price} / night` : "Price on request")
+    );
+    $("#unit-more-grid").append(card);
+  });
+  $("#unit-more").hidden = false;
+}
 
-    document.querySelector("#viewer-close").addEventListener("click", () => dialog.close());
-    document.querySelector("#viewer-previous").addEventListener("click", () => showPhoto(activePhoto - 1));
-    document.querySelector("#viewer-next").addEventListener("click", () => showPhoto(activePhoto + 1));
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) {
-        dialog.close();
-      }
-    });
-
-    const whatsappUrl = `https://wa.me/${window.kwambyContact}?text=${encodeURIComponent(`Hello, I am interested in ${unit.title}. Please let me know availability and rates.`)}`;
-    document.querySelector("#unit-whatsapp-top").href = whatsappUrl;
-
-    const arrival = document.querySelector("#arrival");
-    const departure = document.querySelector("#departure");
-    departure.min = arrival.value || departure.min;
-    arrival.addEventListener("change", () => {
-      departure.min = arrival.value;
-      if (departure.value && departure.value <= arrival.value) {
-        departure.value = "";
-      }
-    });
-
-    document.querySelector("#enquiry-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (departure.value <= arrival.value) {
-        departure.setCustomValidity("Check-out must be after check-in.");
-        departure.reportValidity();
-        departure.addEventListener("input", () => departure.setCustomValidity(""), { once: true });
-        return;
-      }
-
-      const formData = new FormData(event.currentTarget);
-      const message = [
-        `Hello, I am interested in ${unit.title}.`,
-        `Check-in: ${formData.get("arrival")}`,
-        `Check-out: ${formData.get("departure")}`,
-        `Guests: ${formData.get("guests")}`,
-        formData.get("name") ? `Name: ${formData.get("name")}` : ""
-      ].filter(Boolean).join("\n");
-      window.open(`https://wa.me/${window.kwambyContact}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
-    });
-
-    if (unit.airbnbUrl) {
-      const airbnbLink = document.createElement("a");
-      airbnbLink.className = "text-link unit-airbnb-link";
-      airbnbLink.href = unit.airbnbUrl;
-      airbnbLink.target = "_blank";
-      airbnbLink.rel = "noopener noreferrer";
-      airbnbLink.textContent = "View on Airbnb ↗";
-      document.querySelector(".unit-heading-actions").append(airbnbLink);
-    }
+window.kwambyPublishedUnits.then((units) => {
+  const slug = new URLSearchParams(window.location.search).get("unit")
+    || window.location.pathname.split("/").filter(Boolean).pop();
+  const unit = units.find((item) => item.slug === slug);
+  if (unit) {
+    renderUnit(unit, units);
   } else {
-    document.querySelector(".unit-heading").innerHTML = `
-      <div>
-        <p class="eyebrow"><span class="eyebrow-line"></span> Nyali, Mombasa</p>
-        <h1>Stay not found</h1>
-        <p class="unit-summary">Choose a listed apartment to view its details.</p>
-      </div>
-      <a class="button button-dark" href="index.html#stays">Browse all stays</a>
-    `;
+    notFound();
   }
-
-  const year = document.querySelector("#current-year");
-  if (year) {
-    year.textContent = String(new Date().getFullYear());
-  }
+  $("#current-year").textContent = String(new Date().getFullYear());
 });

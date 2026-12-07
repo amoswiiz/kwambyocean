@@ -1,48 +1,40 @@
 # Kwamby Ocean Paradise
 
-A responsive apartment website with a PHP administration page for publishing units. It uses local file storage and has no build step or database requirement.
+Website for furnished serviced apartments at Kwamby Ocean Paradise, Nyali, Mombasa: https://kwambyoceanparadise.com
 
-## Unit uploads on the VPS
+Static pages (`index.html`, `unit.html`) plus one PHP file, `listings.php`, that stores units and photos on disk. No database and no build step.
 
-Deploy the web files in the deployment ZIP to a dedicated document root. Enable PHP 8.2 with Fileinfo. On Apache, allow the rewrite, options and headers directives in the supplied `.htaccess`. For another web server, configure the three example slugs and uploaded `unit-…` slugs to serve `unit.html?unit=<slug>` internally, without changing the browser URL.
+## Managing units
 
-Set these environment variables for the web PHP process:
+Sign in at `/listings.php` to add, edit, reorder, hide or delete units.
 
-- `KWAMBY_DATA_DIR` points to an absolute storage directory outside the document root. Give the PHP service account read and write access, and include the directory in backups.
-- `KWAMBY_ADMIN_HASH` contains a password hash generated with PHP's `password_hash` and `PASSWORD_DEFAULT`. Store the hash in the server configuration, outside the document root.
+- **Details:** name, type, summary, description, price per night (KES), guests, bedrooms (0 = studio), beds, bathrooms, where guests sleep, amenities, highlights, good-to-know notes, optional Airbnb link and web address.
+- **Photos:** up to 40 per unit. They are resized in the browser and uploaded one at a time, so phones on mobile data work. The first photo is the cover. Give each photo a room (Living room, Bedrooms, …), and guests can browse photos by room.
+- **Live / Hidden:** only live units with at least one photo appear on the website.
 
-Set PHP's `upload_max_filesize` to at least `5M` and `post_max_size` to at least `42M`. If a reverse proxy enforces a request body limit, set it to at least 42 MB too. Verify HTTPS before opening `/listings.php` to sign in and publish a unit. The form accepts up to eight JPEG, PNG or WebP photos. Once the first unit is published, the homepage displays uploaded units in place of the example cards.
+Each unit gets a clean URL such as `/kwamby-studio-with-balcony`, served by `unit.html`.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html`, `script.js` | Home page; stay cards are filled from `listings.php?view=units` |
+| `unit.html`, `unit-page.js` | Unit page: gallery, details, sleeping, amenities, price card, WhatsApp enquiry |
+| `units.js` | Shared helpers and the units fetch |
+| `listings.php`, `admin.js` | Admin area, units JSON API and photo endpoint |
+| `assets/img/` | Home page photos |
+
+## Server setup
+
+Live on an Ubuntu VPS with Nginx and PHP-FPM (PHP 8.2+ with GD, EXIF and mbstring).
+
+- **Code:** a git clone in `/var/www/kwamby`. To deploy, run `git pull` there.
+- **Nginx:** `/etc/nginx/sites-available/kwamby` maps `/<slug>` to `unit.html` (the job `.htaccess` does on Apache). It also blocks dotfiles, `*.md` and `*.zip`, and allows request bodies up to 42 MB.
+- **PHP-FPM pool:** `kwamby`, running as user `kwamby`. It sets the following environment variables:
+  - `KWAMBY_DATA_DIR`: unit storage outside the web root (`/var/lib/kwamby/units`). Include it in backups.
+  - `KWAMBY_ADMIN_HASH`: `password_hash()` of the admin password. It is passed through a systemd drop-in, because PHP-FPM's `env[]` treats values starting with `$` as variable references.
+- **Storage:** each unit is a folder with `listing.json` and `photos/<id>-l.jpg` (1600px) and `<id>-s.jpg` (640px).
 
 ## Local preview
 
-From the `htdocs` folder in XAMPP, open:
-
-`http://localhost/kwamby-ocean-paradise/`
-
-Or copy the contents of this folder into your web server's document root.
-
-## Before publishing
-
-The current site content identifies Kwamby Ocean Paradise as furnished serviced apartments in Nyali, Mombasa, and lists `+254 711 457 523` as its contact number. The three apartment cards are explicitly marked as example listings because verified unit names, availability, rates, capacities, Airbnb URLs and unit-specific photos were not available. Replace those sample details and photos with the actual inventory before making the site public.
-
-## Unit detail pages and photos
-
-Each card links to a clean unit URL such as `/ocean-view-studio`. `.htaccess` maps that slug to the shared `unit.html` detail template, and `units.js` supplies its gallery, apartment facts, features, optional Airbnb URL and enquiry message.
-
-To add the real unit photos:
-
-1. Create a folder such as `assets/units/ocean-view-studio/`.
-2. Upload that unit's photos into the folder using cPanel File Manager or FTP.
-3. In `units.js`, replace the example `photos[].src` URLs with paths such as `assets/units/ocean-view-studio/living-room.jpg`; update each `alt` and `category`.
-4. Replace the example title, summary, description, capacity, bedroom/bathroom counts, rate, minimum stay, amenities and Airbnb URL with verified details.
-5. Add a card in `index.html` linking to `your-unit-slug`, and add a matching unit entry in `units.js` using that same slug.
-
-The detail page includes a photo viewer and a date-and-guest enquiry form that opens WhatsApp. The enquiry is not a booking confirmation. Example photos currently come from Unsplash and need an internet connection until replaced with your own images.
-
-## cPanel deployment
-
-1. Download a backup of the current website and database before changing the live domain.
-2. In cPanel File Manager or FTP, upload the contents of this folder to the domain's document root (commonly `public_html`), including `.htaccess`, `unit.html`, `unit-page.js` and `units.js`. The clean unit URLs rely on Apache `mod_rewrite` being enabled.
-3. Confirm `index.html` is in the document root and test the domain over HTTPS.
-
-The live domain currently serves a WordPress site. Uploading these files beside WordPress will not replace its homepage; deploying to the same domain root requires a planned document-root/content change. This folder does not modify the live site or its WordPress installation.
+With XAMPP, open `http://localhost/kwamby-ocean-paradise/`. To use the admin page locally, set `KWAMBY_DATA_DIR` and `KWAMBY_ADMIN_HASH` for Apache, or run `php -S` with those variables.

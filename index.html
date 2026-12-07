@@ -10,7 +10,7 @@
   <meta property="og:title" content="Kwamby Ocean Paradise | Coastal stays in Nyali">
   <meta property="og:description" content="Furnished serviced apartments for couples, families, business travellers and holidaymakers in Nyali, Mombasa.">
   <meta property="og:url" content="https://kwambyoceanparadise.com/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85">
+  <meta property="og:image" content="https://kwambyoceanparadise.com/assets/img/kwamby-living-room.jpg">
   <title>Kwamby Ocean Paradise | Coastal stays in Nyali, Mombasa</title>
   <link rel="stylesheet" href="styles.css">
   <script src="units.js" defer></script>
@@ -84,8 +84,8 @@
         </div>
         <div class="hero-visual">
           <img
-            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
-            alt="Warm, light-filled coastal apartment living space"
+            src="assets/img/kwamby-living-room.jpg"
+            alt="Bright living room with white sofas at a Kwamby Ocean Paradise apartment"
             fetchpriority="high">
           <div class="hero-image-caption">
             <span class="caption-kicker">KWAMBY OCEAN PARADISE</span>
@@ -141,12 +141,7 @@
           <p class="section-heading-copy">Explore the spaces at Kwamby Ocean Paradise. Ask our team for current availability and rates.</p>
         </div>
 
-        <div class="listing-notice" role="note">
-          <span class="notice-symbol" aria-hidden="true">✳</span>
-          <p><strong>Listing preview:</strong> these example cards show the layout. Confirm unit names, photos and details before publishing.</p>
-        </div>
-
-        <div class="filter-row" role="group" aria-label="Filter example stays">
+        <div class="filter-row" role="group" aria-label="Filter stays">
           <span class="filter-label">Browse by stay</span>
           <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All stays</button>
           <button class="filter-button" type="button" data-filter="couples" aria-pressed="false">Couples</button>
@@ -155,51 +150,25 @@
         </div>
 
         <div class="stay-grid" id="stay-grid" aria-live="polite">
-          <article class="stay-card" data-audience="couples">
-            <a class="stay-image" href="ocean-view-studio" aria-label="View details for the Ocean View Studio example listing">
-              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Example of a calm, contemporary apartment interior" loading="lazy">
-              <span class="stay-tag">Example listing</span>
-              <span class="stay-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="stay-info">
-              <div class="stay-meta"><span>Studio</span><span class="meta-dot"></span><span>For two</span></div>
-              <h3>Ocean View Studio</h3>
-              <p>A furnished serviced stay for two, with the coast close by.</p>
-              <a class="stay-detail-link" href="ocean-view-studio">View apartment details <span aria-hidden="true">↗</span></a>
-              <a class="stay-link" href="https://wa.me/254711457523?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20the%20Ocean%20View%20Studio%20example%20listing." target="_blank" rel="noopener noreferrer">Ask about this stay <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="stay-card" data-audience="couples work">
-            <a class="stay-image" href="coastal-one-bedroom" aria-label="View details for the Coastal One-Bedroom example listing">
-              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Example of a bright, furnished apartment" loading="lazy">
-              <span class="stay-tag">Example listing</span>
-              <span class="stay-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="stay-info">
-              <div class="stay-meta"><span>One bedroom</span><span class="meta-dot"></span><span>Serviced stay</span></div>
-              <h3>Coastal One-Bedroom</h3>
-              <p>A comfortable home base for a longer visit or a work-from-coast stay.</p>
-              <a class="stay-detail-link" href="coastal-one-bedroom">View apartment details <span aria-hidden="true">↗</span></a>
-              <a class="stay-link" href="https://wa.me/254711457523?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20the%20Coastal%20One-Bedroom%20example%20listing." target="_blank" rel="noopener noreferrer">Ask about this stay <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="stay-card" data-audience="families">
-            <a class="stay-image" href="family-coastal-apartment" aria-label="View details for the Family Coastal Apartment example listing">
-              <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Example of a spacious, sunlit living room" loading="lazy">
-              <span class="stay-tag">Example listing</span>
-              <span class="stay-arrow" aria-hidden="true">↗</span>
-            </a>
-            <div class="stay-info">
-              <div class="stay-meta"><span>Family stay</span><span class="meta-dot"></span><span>Furnished</span></div>
-              <h3>Family Coastal Apartment</h3>
-              <p>A welcoming setting for family time, holiday memories and unhurried days.</p>
-              <a class="stay-detail-link" href="family-coastal-apartment">View apartment details <span aria-hidden="true">↗</span></a>
-              <a class="stay-link" href="https://wa.me/254711457523?text=Hello%2C%20I%27d%20like%20to%20ask%20about%20the%20Family%20Coastal%20Apartment%20example%20listing." target="_blank" rel="noopener noreferrer">Ask about this stay <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+          <p class="stay-grid-message" id="stay-grid-message">Loading our apartments…</p>
         </div>
+        <template id="stay-card-template">
+          <article class="stay-card" data-audience="">
+            <a class="stay-image" href="">
+              <img src="data:," alt="" loading="lazy">
+              <span class="stay-tag"></span>
+              <span class="stay-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="stay-info">
+              <div class="stay-meta"></div>
+              <h3></h3>
+              <p class="stay-summary"></p>
+              <p class="stay-price"></p>
+              <a class="stay-detail-link" href="">View apartment details <span aria-hidden="true">↗</span></a>
+              <a class="stay-link" href="" target="_blank" rel="noopener noreferrer">Ask about this stay <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </template>
         <p class="filter-status visually-hidden" id="filter-status" aria-live="polite"></p>
       </div>
     </section>
@@ -207,8 +176,8 @@
     <section class="location section-pad" id="location">
       <div class="container location-grid">
         <div class="location-photo">
-          <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1200&q=85" alt="Turquoise water along a tropical coastline" loading="lazy">
-          <span class="photo-label">THE KENYAN COAST</span>
+          <img src="assets/img/kwamby-sea-view.jpg" alt="View over Nyali to the Indian Ocean from Kwamby Ocean Paradise" loading="lazy">
+          <span class="photo-label">THE VIEW FROM KWAMBY</span>
         </div>
         <div class="location-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> A place to exhale</p>
