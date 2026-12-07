@@ -30,6 +30,7 @@ function notFound() {
 function renderUnit(unit, allUnits) {
   const price = window.kwambyFormatPrice(unit.price);
   const location = unit.location || "Nyali, Mombasa";
+  const property = unit.property || "Kwamby Ocean Paradise";
 
   document.title = `${unit.title} | Kwamby Ocean Paradise`;
   setMeta("description", unit.summary);
@@ -41,8 +42,13 @@ function renderUnit(unit, allUnits) {
   $("#crumb-title").textContent = unit.title;
   $("#unit-type").textContent = `${unit.type} · ${location}`;
   $("#unit-title").textContent = unit.title;
-  $("#unit-factline").textContent = ["Kwamby Ocean Paradise", ...window.kwambyFacts(unit)].join(" · ");
+  $("#unit-factline").textContent = [property, ...window.kwambyFacts(unit)].join(" · ");
   $("#location-text").textContent = location;
+  $("#location-property").textContent = property;
+  const mapQuery = encodeURIComponent(`${property}, ${location}, Kenya`);
+  $("#unit-map").src = `https://maps.google.com/maps?q=${mapQuery}&z=14&output=embed`;
+  $("#unit-map").title = `Map of ${property}`;
+  $("#unit-map-link").href = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 
   const tags = $("#unit-tags");
   (unit.highlights || []).forEach((tag) => tags.append(element("span", "", tag)));
@@ -102,7 +108,7 @@ function renderUnit(unit, allUnits) {
   for (let count = 1; count <= (unit.guests || 8); count += 1) {
     guestSelect.append(new Option(window.kwambyPlural(count, "guest"), String(count)));
   }
-  const intro = `Hello, I am interested in ${unit.title} at Kwamby Ocean Paradise (${location.split(",")[0]}).`;
+  const intro = `Hello, I am interested in ${unit.title} at ${property} (${location.split(",")[0]}).`;
   $("#unit-whatsapp").href = window.kwambyWhatsApp(`${intro} Please let me know availability and rates.`);
   document.querySelector(".unit-header-cta").href = $("#unit-whatsapp").href;
   if (unit.airbnbUrl) {

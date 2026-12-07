@@ -340,6 +340,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ];
             $unit['title'] = text_field('title', 'unit name', 100, true);
             $unit['type'] = text_field('type', 'unit type', 60, true);
+            $unit['property'] = text_field('property', 'property name', 80) ?: 'Kwamby Ocean Paradise';
             $unit['location'] = text_field('location', 'location', 80) ?: 'Nyali, Mombasa';
             $unit['summary'] = text_field('summary', 'short summary', 200, true);
             $unit['description'] = text_field('description', 'description', 5000, true);
@@ -431,7 +432,7 @@ if ($signedIn && (isset($_GET['new']) || ($postedAction === 'save' && $error !==
 
 /* Form values: what was just posted (after an error), otherwise the stored unit, otherwise defaults. */
 $defaults = [
-    'title' => '', 'slug' => '', 'type' => '', 'location' => 'Nyali, Mombasa', 'summary' => '', 'description' => '',
+    'title' => '', 'slug' => '', 'type' => '', 'property' => 'Kwamby Ocean Paradise', 'location' => 'Nyali, Mombasa', 'summary' => '', 'description' => '',
     'price' => '', 'priceNote' => 'Indicative price, subject to change. We confirm the final price for your dates.',
     'bedrooms' => '', 'beds' => '', 'bathrooms' => '', 'guests' => '', 'minimumStay' => '1 night',
     'sleeping' => '', 'highlights' => '', 'goodToKnow' => '', 'otherAmenities' => '', 'airbnbUrl' => '',
@@ -558,7 +559,8 @@ $csrf = e($_SESSION['csrf']);
       <legend>Basics</legend>
       <label class="admin-wide">Unit name <input name="title" value="<?= e($form['title']) ?>" maxlength="100" required placeholder="e.g. Kwamby 2-Bedroom Sea View Apartment"></label>
       <label>Unit type <input name="type" value="<?= e($form['type']) ?>" maxlength="60" required placeholder="e.g. Studio apartment"></label>
-      <label>Location <input name="location" value="<?= e($form['location']) ?>" maxlength="80"></label>
+      <label>Property / building <input name="property" value="<?= e($form['property']) ?>" maxlength="80" placeholder="e.g. Kwamby Ocean Paradise"></label>
+      <label>Area <span class="admin-hint">Used for the area filter on the home page</span> <input name="location" value="<?= e($form['location']) ?>" maxlength="80" placeholder="e.g. Nyali, Mombasa"></label>
       <label class="admin-wide">Short summary <span class="admin-hint">Shown on the home page card. One sentence.</span>
         <input name="summary" value="<?= e($form['summary']) ?>" maxlength="200" required></label>
       <label class="admin-wide">Description <textarea name="description" rows="7" maxlength="5000" required><?= e($form['description']) ?></textarea></label>

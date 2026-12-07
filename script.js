@@ -15,32 +15,33 @@ if (menuToggle && primaryNav) {
     }
   });
 }
-
-const filterButtons = document.querySelectorAll(".filter-button");
+const filterRow = document.querySelector(".filter-row");
 const filterStatus = document.querySelector("#filter-status");
+const areaOf = (unit) => (unit.location || "Nyali, Mombasa").split(",")[0].trim();
 
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    const filter = button.dataset.filter;
-    let visibleCount = 0;
+// Filters: data-filter="all", an audience ("couples"), or an area ("area:Diani").
+filterRow?.addEventListener("click", (event) => {
+  const button = event.target.closest(".filter-button");
+  if (!button) return;
+  const filter = button.dataset.filter;
+  let visibleCount = 0;
 
-    filterButtons.forEach((item) => {
-      const isActive = item === button;
-      item.classList.toggle("is-active", isActive);
-      item.setAttribute("aria-pressed", String(isActive));
-    });
-
-    document.querySelectorAll(".stay-card").forEach((card) => {
-      const audiences = card.dataset.audience.split(" ");
-      const isVisible = filter === "all" || audiences.includes(filter);
-      card.hidden = !isVisible;
-      visibleCount += Number(isVisible);
-    });
-
-    if (filterStatus) {
-      filterStatus.textContent = `${visibleCount} ${visibleCount === 1 ? "stay" : "stays"} shown.`;
-    }
+  filterRow.querySelectorAll(".filter-button").forEach((item) => {
+    const isActive = item === button;
+    item.classList.toggle("is-active", isActive);
+    item.setAttribute("aria-pressed", String(isActive));
   });
+
+  document.querySelectorAll(".stay-card").forEach((card) => {
+    const isVisible = filter === "all"
+      || (filter.startsWith("area:") ? card.dataset.area === filter.slice(5) : card.dataset.audience.split(" ").includes(filter));
+    card.hidden = !isVisible;
+    visibleCount += Number(isVisible);
+  });
+
+  if (filterStatus) {
+    filterStatus.textContent = `${visibleCount} ${visibleCount === 1 ? "stay" : "stays"} shown.`;
+  }
 });
 
 const stayGrid = document.querySelector("#stay-grid");
@@ -50,13 +51,15 @@ if (stayGrid && cardTemplate) {
     if (!units.length) {
       document.querySelector("#stay-grid-message").innerHTML =
         `Our apartment listings are being updated. <a href="https://wa.me/${window.kwambyContact}" target="_blank" rel="noopener noreferrer">Ask us on WhatsApp ↗</a> for availability.`;
-      document.querySelector(".filter-row").hidden = true;
+      filterRow.hidden = true;
       return;
     }
 
     const cards = units.map((unit) => {
       const card = cardTemplate.content.firstElementChild.cloneNode(true);
+      const property = unit.property || "Kwamby Ocean Paradise";
       card.dataset.audience = (unit.audience || []).join(" ");
+      card.dataset.area = areaOf(unit);
       const photoLink = card.querySelector(".stay-image");
       photoLink.href = unit.slug;
       photoLink.setAttribute("aria-label", `View details for ${unit.title}`);
@@ -70,7 +73,7 @@ if (stayGrid && cardTemplate) {
         tag.remove();
       }
       const meta = card.querySelector(".stay-meta");
-      window.kwambyFacts(unit).slice(0, 2).forEach((fact, index) => {
+      [areaOf(unit), ...window.kwambyFacts(unit).slice(0, 2)].forEach((fact, index) => {
         if (index) meta.append(Object.assign(document.createElement("span"), { className: "meta-dot" }));
         meta.append(Object.assign(document.createElement("span"), { textContent: fact }));
       });
@@ -81,17 +84,28 @@ if (stayGrid && cardTemplate) {
         ? `From <strong>${price}</strong> / night`
         : "Price on request";
       card.querySelector(".stay-detail-link").href = unit.slug;
-      card.querySelector(".stay-link").href = window.kwambyWhatsApp(`Hello, I would like to ask about ${unit.title} at Kwamby Ocean Paradise.`);
+      card.querySelector(".stay-link").href = window.kwambyWhatsApp(`Hello, I would like to ask about ${unit.title} at ${property}.`);
       return card;
     });
     stayGrid.replaceChildren(...cards);
 
-    // Hide audience filters nobody is tagged with.
+    // Audience filters only for audiences in use; one area filter per area when there are several.
     const audiences = new Set(units.flatMap((unit) => unit.audience || []));
-    filterButtons.forEach((button) => {
+    filterRow.querySelectorAll(".filter-button").forEach((button) => {
       button.hidden = button.dataset.filter !== "all" && !audiences.has(button.dataset.filter);
     });
-    document.querySelector(".filter-row").hidden = audiences.size === 0;
+    const areas = [...new Set(units.map(areaOf))];
+    if (areas.length > 1) {
+      areas.forEach((area) => {
+        const button = Object.assign(document.createElement("button"), {
+          className: "filter-button filter-area", type: "button", textContent: area
+        });
+        button.dataset.filter = `area:${area}`;
+        button.setAttribute("aria-pressed", "false");
+        filterRow.append(button);
+      });
+    }
+    filterRow.hidden = audiences.size === 0 && areas.length < 2;
   });
 }
 

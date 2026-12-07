@@ -3009,3 +3009,11 @@ h2 {
     grid-template-columns: 1fr;
   }
 }
+
+.filter-row {
+  flex-wrap: wrap;
+}
+
+.filter-area {
+  border-style: dashed;
+}
