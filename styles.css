@@ -3017,3 +3017,28 @@ h2 {
 .filter-area {
   border-style: dashed;
 }
+
+.price-call {
+  display: block;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-align: center;
+}
+
+.price-call strong {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.price-call:hover strong {
+  color: var(--coral);
+}
+
+.topbar-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
