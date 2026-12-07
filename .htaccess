@@ -1,0 +1,13 @@
+Options -Indexes
+
+RewriteEngine On
+RewriteRule ^([a-z0-9][a-z0-9-]*)/$ $1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-z0-9][a-z0-9-]*)$ unit.html?unit=$1 [L,QSA]
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "SAMEORIGIN"
+</IfModule>
