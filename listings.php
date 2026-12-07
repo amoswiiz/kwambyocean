@@ -469,8 +469,8 @@ $csrf = e($_SESSION['csrf']);
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title><?= $screen === 'edit' ? ($editing ? 'Edit ' . e($editing['title']) : 'Add a unit') : 'Manage units' ?> | Kwamby Ocean Paradise</title>
-  <link rel="stylesheet" href="styles.css">
-  <?php if ($screen === 'edit'): ?><script src="admin.js" defer></script><?php endif; ?>
+  <link rel="stylesheet" href="styles.css?v=202612072053">
+  <?php if ($screen === 'edit'): ?><script src="admin.js?v=202612072053" defer></script><?php endif; ?>
 </head>
 <body class="admin-body">
 <header class="admin-header">

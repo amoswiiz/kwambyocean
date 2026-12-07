@@ -38,3 +38,7 @@ Live on an Ubuntu VPS with Nginx and PHP-FPM (PHP 8.2+ with GD, EXIF and mbstrin
 ## Local preview
 
 With XAMPP, open `http://localhost/kwamby-ocean-paradise/`. To use the admin page locally, set `KWAMBY_DATA_DIR` and `KWAMBY_ADMIN_HASH` for Apache, or run `php -S` with those variables.
+
+## Caching
+
+Nginx lets browsers cache CSS and JS for 7 days. The HTML links them as `styles.css?v=…` and `script.js?v=…`. After changing any CSS or JS file, update the `?v=` number in `index.html`, `unit.html` and `listings.php`, so visitors get the new files straight away.
