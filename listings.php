@@ -12,7 +12,9 @@ declare(strict_types=1);
  *
  * Server configuration (environment of the PHP process):
  *   KWAMBY_DATA_DIR    absolute path to a writable folder outside the web root
- *   KWAMBY_ADMIN_HASH  password_hash() of the admin password
+ *   KWAMBY_ADMIN_HASH  password_hash() of the main admin password (signs in with no email)
+ *   KWAMBY_ADMINS_FILE optional JSON {"email": "password_hash()"} of named accounts;
+ *                      defaults to admins.json in the folder above KWAMBY_DATA_DIR
  */
 
 header('X-Content-Type-Options: nosniff');
@@ -207,6 +209,14 @@ if (!session_start([
 }
 $_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 $signedIn = !empty($_SESSION['admin']);
+$accountsFile = (string) (getenv('KWAMBY_ADMINS_FILE') ?: dirname($storage) . '/admins.json');
+
+// Named accounts: lower-case email => password hash.
+function admin_accounts(string $file): array
+{
+    $accounts = is_file($file) ? json_decode((string) file_get_contents($file), true) : null;
+    return is_array($accounts) ? array_change_key_case($accounts) : [];
+}
 $error = '';
 $notice = $_SESSION['notice'] ?? '';
 unset($_SESSION['notice']);
@@ -270,16 +280,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $error = 'The form expired. Reload the page and try again.';
     } elseif (!$signedIn) {
         $password = $_POST['password'] ?? '';
+        $email = is_string($_POST['email'] ?? null) ? strtolower(trim($_POST['email'])) : '';
         if ($isJson) {
             json_reply(['error' => 'Sign in again to upload photos.'], 401);
         }
-        if (is_string($password) && password_verify($password, $passwordHash)) {
+        // An email signs in to that account; no email uses the main admin password.
+        $hash = $email === '' ? $passwordHash : (string) (admin_accounts($accountsFile)[$email] ?? '');
+        if (is_string($password) && $hash !== '' && password_verify($password, $hash)) {
             session_regenerate_id(true);
-            $_SESSION['admin'] = true;
+            $_SESSION['admin'] = $email === '' ? 'admin' : $email;
             redirect();
         }
         usleep(400_000);
-        $error = 'Incorrect password.';
+        $error = 'Incorrect email or password.';
     } elseif ($postedAction === 'logout') {
         session_destroy();
         redirect();
@@ -498,10 +511,11 @@ $csrf = e($_SESSION['csrf']);
 <?php if (!$signedIn): ?>
   <section class="admin-signin">
     <h1>Sign in</h1>
-    <p>Enter the admin password to add and edit units.</p>
+    <p>Sign in with your email and password to add and edit units.</p>
     <form method="post">
       <input type="hidden" name="csrf" value="<?= $csrf ?>">
-      <label>Password <input type="password" name="password" autocomplete="current-password" required autofocus></label>
+      <label>Email <input type="email" name="email" autocomplete="username" autofocus></label>
+      <label>Password <input type="password" name="password" autocomplete="current-password" required></label>
       <button class="button button-dark">Sign in</button>
     </form>
   </section>
